@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>오늘의 수호 티니핑</title>
+    <link rel="stylesheet" href="./styles.css?v=fix6" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="intro-band" aria-label="오늘의 수호 티니핑">
+        <div class="brand-mark" aria-hidden="true">
+          <span>福</span>
+        </div>
+        <div class="title-wrap">
+          <p class="eyebrow">LUCKY TINIPING TALISMAN</p>
+          <h1>🪽 오늘 나의 수호 티니핑</h1>
+        </div>
+      </section>
+
+      <section class="experience-grid">
+        <form class="input-panel" id="fortuneForm">
+          <div class="form-title">
+            <p>수호 티니핑 부적 발급소</p>
+          </div>
+
+          <div class="field-row">
+            <label for="nickname">이름 또는 닉네임</label>
+            <input id="nickname" name="nickname" type="text" maxlength="16" placeholder="예: 로미" autocomplete="name" />
+          </div>
+
+          <div class="field-row">
+            <label for="birthdate">생년월일</label>
+            <input id="birthdate" name="birthdate" type="date" min="0001-01-01" max="9999-12-31" required />
+          </div>
+
+          <fieldset class="field-row">
+            <legend>양•음력</legend>
+            <div class="segmented" role="radiogroup" aria-label="양력 음력 선택">
+              <label>
+                <input type="radio" name="calendar" value="solar" checked />
+                <span>양력</span>
+              </label>
+              <label>
+                <input type="radio" name="calendar" value="lunar" />
+                <span>음력</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-row">
+            <legend>성별</legend>
+            <div class="segmented three" role="radiogroup" aria-label="성별 선택">
+              <label>
+                <input type="radio" name="gender" value="female" checked />
+                <span>여성</span>
+              </label>
+              <label>
+                <input type="radio" name="gender" value="male" />
+                <span>남성</span>
+              </label>
+              <label>
+                <input type="radio" name="gender" value="none" />
+                <span>선택 안 함</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field-row">
+            <label for="birthtime">출생시간</label>
+            <select id="birthtime" name="birthtime">
+              <option value="">모름</option>
+              <option value="0">자시(子時): 23:30 ~ 01:30</option>
+              <option value="2">축시(丑時): 01:30 ~ 03:30</option>
+              <option value="4">인시(寅時): 03:30 ~ 05:30</option>
+              <option value="6">묘시(卯時): 05:30 ~ 07:30</option>
+              <option value="8">진시(辰時): 07:30 ~ 09:30</option>
+              <option value="10">사시(巳時): 09:30 ~ 11:30</option>
+              <option value="12">오시(午時): 11:30 ~ 13:30</option>
+              <option value="14">미시(未時): 13:30 ~ 15:30</option>
+              <option value="16">신시(申時): 15:30 ~ 17:30</option>
+              <option value="18">유시(酉時): 17:30 ~ 19:30</option>
+              <option value="20">술시(戌時): 19:30 ~ 21:30</option>
+              <option value="22">해시(亥時): 21:30 ~ 23:30</option>
+            </select>
+          </div>
+
+          <button class="primary-action" type="submit">
+            <span class="wand" aria-hidden="true">✦</span>
+            수호 티니핑 만나러가기
+          </button>
+        </form>
+
+        <section class="result-panel" id="resultPanel" aria-live="polite">
+          <div class="result-empty" id="emptyState">
+            <div class="blank-charm" aria-hidden="true">
+              <span class="corner top-left"></span>
+              <span class="corner top-right"></span>
+              <strong>오늘의 부적</strong>
+              <p>수호 티니핑을 기다리는 중</p>
+            </div>
+            <p>생년월일을 입력하면 오늘의 행운 부적 카드가 발급돼요.</p>
+          </div>
+
+          <article class="result-card hidden" id="resultCard">
+            <div class="card-frame">
+              <span class="ornament corner-ornament top-left" aria-hidden="true"></span>
+              <span class="ornament corner-ornament top-right" aria-hidden="true"></span>
+              <span class="ornament corner-ornament bottom-left" aria-hidden="true"></span>
+              <span class="ornament corner-ornament bottom-right" aria-hidden="true"></span>
+              <header class="result-header">
+                <h2>오늘의 수호 티니핑</h2>
+              </header>
+
+              <div class="talisman-center">
+                <div class="element-title" id="elementTitle"></div>
+
+                <div class="guardian-image-wrap">
+                  <img id="guardianImage" class="guardian-image hidden" alt="" />
+                  <div class="guardian-face" id="guardianFallback" aria-hidden="true">
+                    <span id="guardianInitial">티</span>
+                  </div>
+                </div>
+
+                <div class="guardian-name" id="guardianName"></div>
+              </div>
+
+              <div class="message-strip">
+                <p id="needText"></p>
+              </div>
+
+              <div class="message-strip accent-strip">
+                <p id="boostText"></p>
+              </div>
+
+              <blockquote class="daily-quote" id="dailyQuote"></blockquote>
+
+              <a class="save-action" id="saveImageButton" href="#" data-capture-exclude="true" aria-disabled="true">
+                <svg class="save-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v11m0 0 4-4m-4 4-4-4" />
+                  <path d="M5 15v4h14v-4" />
+                </svg>
+                <span>부적 이미지 저장하기</span>
+              </a>
+            </div>
+          </article>
+        </section>
+      </section>
+
+      <footer class="notice">
+        재미로 보는 콘텐츠이며, 실제 사주 감정이나 의사결정의 근거로 사용하지 마세요.
+      </footer>
+    </main>
+
+    <script src="./vendor/html2canvas.min.js"></script>
+    <script src="./app.js?talisman=fix6"></script>
+  </body>
+</html>
